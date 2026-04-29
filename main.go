@@ -17,7 +17,7 @@ func main() {
 	debug.SetMemoryLimit(cfg.MaxMemoryMB * 1024 * 1024)
 
 	// 初始化存储
-	store, err := storage.NewStorage(cfg.DBPath)
+	store, err := storage.NewStorage(cfg)
 	if err != nil {
 		log.Fatalf("Failed to initialize storage: %v", err)
 	}
