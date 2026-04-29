@@ -53,5 +53,4 @@ docker-compose up -d --build
 ## 目录结构
 - `src/`: Go 源代码。
 - `bin/`: 构建产物。
-- `bk/`: 旧容器配置备份。
 - `docs/`: 设计方案与计划文档。
