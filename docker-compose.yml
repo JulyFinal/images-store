@@ -2,7 +2,9 @@ version: '3.8'
 
 services:
   img-store:
+    # 如果您想直接使用镜像而不是实时构建，请注释掉 'build: .' 并取消下面 'image' 的注释
     build: .
+    # image: img_store:latest
     container_name: img-store
     ports:
       - "8882:8080"

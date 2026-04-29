@@ -1,34 +1,23 @@
-# Build stage
-FROM golang:1.24-alpine AS builder
+FROM docker.1ms.run/golang:1.24-alpine AS builder
 
 WORKDIR /app
-
-# Copy go.mod and go.sum and download dependencies
-COPY go.mod go.sum ./
+# 设置国内代理加速
+ENV GOPROXY=https://goproxy.cn,direct
+# 复制源码相关文件
+COPY src/go.mod src/go.sum ./
 RUN go mod download
 
-# Copy source code
-COPY . .
-
-# Build static binary
+COPY src/ .
 RUN CGO_ENABLED=0 GOOS=linux go build -o img-server main.go
 
-# Run stage
-FROM alpine:latest
-
-# Install ca-certificates for potential HTTPS needs
+FROM docker.1ms.run/alpine:latest
 RUN apk --no-cache add ca-certificates
-
 WORKDIR /app
-
-# Copy binary from builder
 COPY --from=builder /app/img-server .
+COPY .env.example .env
 
-# Expose port
+# 数据卷
+VOLUME /app/data
+
 EXPOSE 8080
-
-# Define volume for data persistence
-VOLUME ["/app/data"]
-
-# Run the server
-ENTRYPOINT ["./img-server"]
+CMD ["./img-server"]
