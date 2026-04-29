@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  img-store:
+    build: .
+    container_name: img-store
+    ports:
+      - "8882:8080"
+    environment:
+      - PORT=8080
+      - DB_PATH=/app/data
+      - IMAGE_TTL=672h
+      - MAX_MEMORY_MB=1024
+      - MAX_STORAGE_GB=20
+      - AUTO_RESET_TTL=true
+    volumes:
+      - ./imgcache:/app/data
+    restart: unless-stopped
